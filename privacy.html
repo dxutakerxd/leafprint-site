@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Leafprint</title>
+  <meta name="description" content="Leafprint Privacy Policy. Learn how we collect, use, and protect your data in our cannabis strain tracking journal app with AI recommendations.">
+  <meta name="keywords" content="Leafprint privacy policy, cannabis app privacy, data protection, cannabis journal privacy">
+  <meta name="author" content="Leafprint">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Privacy Policy — Leafprint">
+  <meta property="og:description" content="Learn how Leafprint collects, uses, and protects your data. Privacy-first cannabis journal with offline-first architecture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leafprint.app/privacy">
+  <meta property="og:image" content="/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy — Leafprint">
+  <meta name="twitter:description" content="Learn how Leafprint collects, uses, and protects your data. Privacy-first cannabis journal.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://leafprint.app/privacy">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset & Base --- */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --obsidian: #0D0D0D;
+      --obsidian-light: #141414;
+      --obsidian-card: #1A1A1A;
+      --gold: #D4AF37;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --gold-glow: rgba(212, 175, 55, 0.3);
+      --ivory: #F5F5DC;
+      --ivory-dim: rgba(245, 245, 220, 0.7);
+      --ivory-muted: rgba(245, 245, 220, 0.4);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--obsidian);
+      color: var(--ivory);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    /* --- Utility --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .text-gold { color: var(--gold); }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 0;
+      background: rgba(13, 13, 13, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+      transition: padding 0.3s;
+    }
+
+    nav.scrolled { padding: 12px 0; }
+
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .nav-logo svg { width: 32px; height: 32px; }
+
+    .nav-back {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ivory-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover { color: var(--gold); opacity: 1; }
+
+    /* --- Privacy Policy Content --- */
+    .policy-hero {
+      padding: 160px 0 60px;
+      border-bottom: 1px solid rgba(245, 245, 220, 0.05);
+    }
+
+    .policy-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .policy-hero .effective-date {
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+    }
+
+    .policy-hero .effective-date strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .policy-body {
+      max-width: 800px;
+      padding: 64px 0 100px;
+    }
+
+    .policy-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-top: 56px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .policy-body h2:first-child {
+      margin-top: 0;
+    }
+
+    .policy-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
+    .policy-body p {
+      font-size: 0.95rem;
+      color: var(--ivory-dim);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .policy-body ul, .policy-body ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    .policy-body li {
+      font-size: 0.95rem;
+      color: var(--ivory-dim);
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .policy-body li::marker {
+      color: var(--gold);
+    }
+
+    .policy-body strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .policy-body em {
+      color: var(--ivory-muted);
+      font-style: italic;
+    }
+
+    .policy-highlight {
+      background: var(--obsidian-card);
+      border: 1px solid rgba(245, 245, 220, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .policy-highlight p {
+      margin-bottom: 0;
+      color: var(--ivory-dim);
+    }
+
+    .policy-highlight p strong {
+      color: var(--gold);
+    }
+
+    .policy-toc {
+      background: var(--obsidian-card);
+      border: 1px solid rgba(245, 245, 220, 0.06);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+    }
+
+    .policy-toc h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .policy-toc ol {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .policy-toc li {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .policy-toc li a {
+      color: var(--ivory-dim);
+      transition: color 0.2s;
+    }
+
+    .policy-toc li a:hover {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    /* --- Footer --- */
+    footer {
+      padding: 60px 0 40px;
+      border-top: 1px solid rgba(245, 245, 220, 0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ivory);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 10px; }
+
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(245, 245, 220, 0.05);
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-legal { flex-wrap: wrap; justify-content: center; }
+      .policy-body h2 { font-size: 1.5rem; }
+      .policy-toc { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- Navigation --- -->
+  <nav id="nav">
+    <div class="container">
+      <a href="/" class="nav-logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2C16 2 8 8 8 16C8 20.4 11.6 24 16 24C20.4 24 24 20.4 24 16C24 8 16 2 16 2Z" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+          <path d="M16 6V22" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+          <path d="M12 10C14 12 16 14 16 14" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+          <path d="M20 10C18 12 16 14 16 14" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+          <path d="M11 14C13 15 16 16 16 16" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+          <path d="M21 14C19 15 16 16 16 16" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+        Leafprint
+      </a>
+      <a href="/" class="nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- --- Hero --- -->
+  <section class="policy-hero">
+    <div class="container">
+      <h1>Privacy <span class="text-gold">Policy</span></h1>
+      <p class="effective-date">Effective Date: <strong>February 8, 2026</strong></p>
+    </div>
+  </section>
+
+  <!-- --- Policy Content --- -->
+  <div class="container">
+    <div class="policy-body">
+
+      <div class="policy-toc">
+        <h3>Table of Contents</h3>
+        <ol>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#information-we-collect">Information We Collect</a></li>
+          <li><a href="#how-we-use-information">How We Use Your Information</a></li>
+          <li><a href="#data-storage-security">Data Storage and Security</a></li>
+          <li><a href="#third-party-services">Third-Party Services</a></li>
+          <li><a href="#your-rights">Your Rights</a></li>
+          <li><a href="#cannabis-specific-privacy">Cannabis-Specific Privacy Protections</a></li>
+          <li><a href="#childrens-privacy">Children's Privacy</a></li>
+          <li><a href="#data-retention">Data Retention</a></li>
+          <li><a href="#cookies-tracking">Cookies and Tracking</a></li>
+          <li><a href="#changes">Changes to This Privacy Policy</a></li>
+          <li><a href="#contact">Contact Information</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. Introduction -->
+      <h2 id="introduction">1. Introduction</h2>
+      <p>Welcome to <strong>Leafprint</strong> ("we," "our," or "us"). Leafprint is a cannabis strain tracking journal application with AI-powered recommendations, designed for adult consumers and medical patients in jurisdictions where cannabis use is lawful.</p>
+      <p>This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the Leafprint mobile application, web application, and related services (collectively, the "Service"). We are committed to protecting your privacy, especially given the sensitive nature of cannabis usage data.</p>
+      <p>By using Leafprint, you agree to the collection and use of information in accordance with this policy. Please also review our <a href="/tos">Terms of Service</a>.</p>
+
+      <div class="policy-highlight">
+        <p><strong>Privacy-First Commitment:</strong> Leafprint is built with an offline-first architecture. Your journal data is stored locally on your device by default and is never transmitted without your explicit consent. You can use Leafprint fully without creating an account or providing any personal information.</p>
+      </div>
+
+      <!-- 2. Information We Collect -->
+      <h2 id="information-we-collect">2. Information We Collect</h2>
+
+      <h3>2.1 Account Data</h3>
+      <p>Leafprint is designed to be <strong>anonymous by default</strong>. You are not required to create an account to use the core features of the app. If you choose to create an account for cloud sync or social features, we may collect:</p>
+      <ul>
+        <li><strong>Email address</strong> (optional, used for authentication and account recovery)</li>
+        <li><strong>Password</strong> (stored as a cryptographic hash; we never store or have access to your plaintext password)</li>
+        <li><strong>Display name</strong> (optional, chosen by you)</li>
+        <li><strong>Authentication tokens</strong> from third-party sign-in providers (e.g., Google, Apple) if you choose social login</li>
+      </ul>
+
+      <h3>2.2 Journal Entries</h3>
+      <p>The core of Leafprint is your personal cannabis journal. When you log a session, the following data may be recorded based on your input:</p>
+      <ul>
+        <li><strong>Session data:</strong> date, time, duration, and consumption method</li>
+        <li><strong>Strain information:</strong> strain name, type (Indica, Sativa, Hybrid), THC/CBD content</li>
+        <li><strong>Ratings:</strong> your personal rating of each session (1-5 stars)</li>
+        <li><strong>Moods:</strong> pre-session and post-session mood tracking</li>
+        <li><strong>Effects:</strong> perceived effects such as relaxation, creativity, pain relief, etc.</li>
+        <li><strong>Personal notes:</strong> freeform text entries about your experience</li>
+      </ul>
+
+      <div class="policy-highlight">
+        <p><strong>Important:</strong> All journal data is stored locally on your device by default. It is only transmitted to our servers if you explicitly enable cloud sync.</p>
+      </div>
+
+      <h3>2.3 Device Information</h3>
+      <p>We collect limited device information necessary for app functionality and compatibility:</p>
+      <ul>
+        <li><strong>Device type and model</strong> (e.g., iPhone 15, Pixel 8)</li>
+        <li><strong>Operating system and version</strong> (e.g., iOS 18, Android 15)</li>
+        <li><strong>App version</strong></li>
+        <li><strong>Screen resolution</strong> (for responsive UI rendering)</li>
+        <li><strong>Language and locale settings</strong></li>
+      </ul>
+      <p>We do <strong>not</strong> collect GPS location, contacts, photos, or any other sensitive device permissions unless explicitly requested for a specific feature and approved by you.</p>
+
+      <h3>2.4 Usage Analytics</h3>
+      <p>We collect anonymized, aggregated usage analytics to understand how our app is used and to improve the experience. This includes:</p>
+      <ul>
+        <li>Feature usage frequency (e.g., which screens are visited most)</li>
+        <li>App performance metrics (load times, crash reports)</li>
+        <li>Session duration and frequency of app use</li>
+        <li>General engagement patterns</li>
+      </ul>
+      <p>Analytics data is <strong>anonymized and aggregated</strong>. We do not tie analytics data to your personal identity or your cannabis journal entries.</p>
+
+      <!-- 3. How We Use Information -->
+      <h2 id="how-we-use-information">3. How We Use Your Information</h2>
+
+      <h3>3.1 Providing the Service</h3>
+      <p>We use your information to deliver the core Leafprint experience:</p>
+      <ul>
+        <li>Storing and displaying your journal entries, strain ratings, and session history</li>
+        <li>Synchronizing your data across devices (if cloud sync is enabled)</li>
+        <li>Managing your account and authentication</li>
+        <li>Enabling data export (PDF and CSV) for your personal records or healthcare provider</li>
+      </ul>
+
+      <h3>3.2 AI Recommendations</h3>
+      <p>Leafprint uses AI to provide personalized strain recommendations based on your journal data. Here is how this works:</p>
+      <ul>
+        <li>When you request AI recommendations, your journal data (strain names, ratings, effects, moods, and notes) is sent to <strong>OpenAI's API</strong> for analysis</li>
+        <li>Data is transmitted securely over encrypted connections (TLS 1.2+)</li>
+        <li>We send only the minimum data necessary to generate meaningful recommendations</li>
+        <li>OpenAI processes this data according to their <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and API data usage policies</li>
+        <li>As of the effective date of this policy, OpenAI does <strong>not</strong> use API data to train their models</li>
+        <li>AI recommendations are generated on-demand and are not permanently stored by OpenAI</li>
+      </ul>
+
+      <div class="policy-highlight">
+        <p><strong>AI Transparency:</strong> You are always in control. AI recommendations are entirely optional. You can use the full journal and strain tracking features without ever triggering an AI analysis of your data.</p>
+      </div>
+
+      <h3>3.3 Improving the App</h3>
+      <p>We use anonymized, aggregated data to:</p>
+      <ul>
+        <li>Identify and fix bugs, crashes, and performance issues</li>
+        <li>Understand which features are most valued by our users</li>
+        <li>Prioritize new feature development</li>
+        <li>Improve the accuracy and relevance of strain data and recommendations</li>
+      </ul>
+
+      <h3>3.4 Advertising</h3>
+      <p>Leafprint is a free application and is partially supported by advertising. We are committed to a <strong>non-intrusive advertising experience</strong> that respects your privacy:</p>
+      <ul>
+        <li>We partner with cannabis-industry-appropriate ad networks, including <strong>Mantis Ads</strong> and <strong>MediaJel</strong></li>
+        <li>Ads are contextually targeted based on general app content (e.g., cannabis-related products and services), <strong>not</strong> based on your personal journal entries or usage patterns</li>
+        <li>We do <strong>not</strong> sell your personal data or journal entries to advertisers</li>
+        <li>We do <strong>not</strong> share your cannabis usage data with ad networks</li>
+        <li>Ad partners may collect anonymized device identifiers for frequency capping and basic campaign measurement</li>
+        <li>You may opt out of personalized advertising (see <a href="#your-rights">Your Rights</a>)</li>
+      </ul>
+
+      <!-- 4. Data Storage and Security -->
+      <h2 id="data-storage-security">4. Data Storage and Security</h2>
+
+      <h3>4.1 Offline-First Architecture</h3>
+      <p>Leafprint is built with a <strong>local-first, offline-first architecture</strong>. This means:</p>
+      <ul>
+        <li>All journal data is stored on your device by default using local databases</li>
+        <li>The app functions fully without an internet connection</li>
+        <li>Your data never leaves your device unless you explicitly enable cloud sync</li>
+        <li>If you uninstall the app without cloud sync enabled, your local data is permanently deleted</li>
+      </ul>
+
+      <h3>4.2 Optional Cloud Sync</h3>
+      <p>If you choose to enable cloud sync, your data is stored on <strong>Firebase/Firestore</strong>, a service provided by Google Cloud Platform:</p>
+      <ul>
+        <li>Data is stored in Google Cloud data centers with enterprise-grade physical security</li>
+        <li>Data is replicated across multiple data centers for reliability</li>
+        <li>Firebase security rules ensure that only you can access your data</li>
+        <li>You can disable cloud sync at any time and request deletion of cloud-stored data</li>
+      </ul>
+
+      <h3>4.3 Encryption</h3>
+      <p>We employ industry-standard encryption to protect your data:</p>
+      <ul>
+        <li><strong>In transit:</strong> All data transmitted between your device and our servers is encrypted using TLS 1.2 or higher</li>
+        <li><strong>At rest:</strong> Cloud-stored data is encrypted at rest using AES-256 encryption via Google Cloud's default encryption</li>
+        <li><strong>Authentication credentials:</strong> Passwords are cryptographically hashed using bcrypt and are never stored in plaintext</li>
+      </ul>
+
+      <!-- 5. Third-Party Services -->
+      <h2 id="third-party-services">5. Third-Party Services</h2>
+      <p>Leafprint integrates with the following third-party services. Each service has its own privacy policy governing how they handle data:</p>
+
+      <h3>5.1 Firebase (Google)</h3>
+      <ul>
+        <li><strong>Purpose:</strong> Authentication, cloud database (Firestore), crash reporting</li>
+        <li><strong>Data shared:</strong> Account credentials (email), synced journal data (if cloud sync is enabled), crash logs</li>
+        <li><strong>Privacy policy:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security</a></li>
+      </ul>
+
+      <h3>5.2 OpenAI</h3>
+      <ul>
+        <li><strong>Purpose:</strong> AI-powered strain recommendations and journal analysis</li>
+        <li><strong>Data shared:</strong> Journal entries (strain names, ratings, effects, moods, notes) when you request AI recommendations</li>
+        <li><strong>Data not shared:</strong> Account credentials, device information, personal identifiers</li>
+        <li><strong>Retention:</strong> Data is processed in real-time and not retained by OpenAI for model training per their API data usage policy</li>
+        <li><strong>Privacy policy:</strong> <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">OpenAI Privacy Policy</a></li>
+      </ul>
+
+      <h3>5.3 Analytics Providers</h3>
+      <ul>
+        <li><strong>Purpose:</strong> Understanding app usage, performance monitoring, crash reporting</li>
+        <li><strong>Data shared:</strong> Anonymized usage metrics, device type, OS version, app version, crash logs</li>
+        <li><strong>Data not shared:</strong> Journal entries, personal notes, cannabis usage data</li>
+      </ul>
+
+      <h3>5.4 Ad Networks</h3>
+      <ul>
+        <li><strong>Mantis Ads:</strong> A cannabis-industry advertising network providing contextual, compliant ad placements. <a href="https://www.mantisadnetwork.com/privacy" target="_blank" rel="noopener noreferrer">Mantis Privacy Policy</a></li>
+        <li><strong>MediaJel:</strong> A programmatic advertising platform specialized for the cannabis industry. <a href="https://www.mediajel.com/privacy-policy" target="_blank" rel="noopener noreferrer">MediaJel Privacy Policy</a></li>
+        <li><strong>Data shared with ad networks:</strong> Anonymized device identifiers, general location (country/region level), ad interaction data (impressions, clicks)</li>
+        <li><strong>Data not shared with ad networks:</strong> Journal entries, strain usage data, personal notes, mood data, or any cannabis consumption details</li>
+      </ul>
+
+      <!-- 6. Your Rights -->
+      <h2 id="your-rights">6. Your Rights</h2>
+
+      <h3>6.1 CCPA Rights (California Consumers)</h3>
+      <p>If you are a California resident, the California Consumer Privacy Act (CCPA) grants you the following rights:</p>
+      <ul>
+        <li><strong>Right to Know:</strong> You may request that we disclose what personal information we have collected, used, disclosed, and sold about you</li>
+        <li><strong>Right to Delete:</strong> You may request that we delete the personal information we have collected from you, subject to certain exceptions</li>
+        <li><strong>Right to Opt-Out of Sale:</strong> We do <strong>not</strong> sell your personal information. If this changes, we will provide a "Do Not Sell My Personal Information" link</li>
+        <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising your CCPA rights</li>
+      </ul>
+
+      <h3>6.2 GDPR Rights (EU/EEA Users)</h3>
+      <p>If you are located in the European Union or European Economic Area, the General Data Protection Regulation (GDPR) provides you with the following rights:</p>
+      <ul>
+        <li><strong>Right of Access:</strong> You have the right to request a copy of the personal data we hold about you</li>
+        <li><strong>Right to Rectification:</strong> You have the right to request correction of inaccurate personal data</li>
+        <li><strong>Right to Erasure:</strong> You have the right to request deletion of your personal data ("right to be forgotten")</li>
+        <li><strong>Right to Restrict Processing:</strong> You have the right to request that we limit how we use your data</li>
+        <li><strong>Right to Data Portability:</strong> You have the right to receive your data in a structured, machine-readable format</li>
+        <li><strong>Right to Object:</strong> You have the right to object to our processing of your personal data</li>
+        <li><strong>Right to Withdraw Consent:</strong> Where we process data based on your consent, you may withdraw that consent at any time</li>
+      </ul>
+      <p>Our legal basis for processing personal data under GDPR includes: consent (for optional features like cloud sync and AI recommendations), contract performance (providing the Service), and legitimate interests (analytics and app improvement).</p>
+
+      <h3>6.3 Access, Delete, and Export Your Data</h3>
+      <p>Regardless of your location, Leafprint provides you with the ability to:</p>
+      <ul>
+        <li><strong>Access your data:</strong> View all of your journal entries, ratings, and preferences directly within the app</li>
+        <li><strong>Delete your data:</strong> Delete individual journal entries, or delete your entire account and all associated data from within the app settings</li>
+        <li><strong>Export your data:</strong> Export your complete journal history as a <strong>PDF report</strong> or <strong>CSV file</strong> at any time from the app. This supports data portability and allows you to share your cannabis usage records with a healthcare provider if desired</li>
+      </ul>
+
+      <h3>6.4 Opt-Out of Advertising</h3>
+      <p>You can manage your advertising preferences:</p>
+      <ul>
+        <li>Opt out of personalized advertising through your device settings (iOS: Settings > Privacy > Tracking; Android: Settings > Privacy > Ads)</li>
+        <li>Leafprint Premium (if available) may offer an ad-free experience</li>
+        <li>Contact us to request removal from ad-based data collection</li>
+      </ul>
+
+      <!-- 7. Cannabis-Specific Privacy -->
+      <h2 id="cannabis-specific-privacy">7. Cannabis-Specific Privacy Protections</h2>
+      <p>We understand the unique privacy concerns associated with cannabis usage data. Leafprint takes the following strong positions to protect our users:</p>
+
+      <div class="policy-highlight">
+        <p><strong>Law Enforcement:</strong> Leafprint does <strong>not</strong> share, sell, or provide cannabis usage data to law enforcement agencies, government entities, or any third party for the purpose of criminal investigation or prosecution. We will only comply with valid legal process (such as a court order or subpoena) as required by law, and we will notify affected users to the extent permitted.</p>
+      </div>
+
+      <ul>
+        <li><strong>No sale of personal data:</strong> We do not sell your personal information, cannabis usage data, or journal entries to any third party, period</li>
+        <li><strong>No data sharing with employers or insurers:</strong> We do not share your data with employers, insurance companies, or background check services</li>
+        <li><strong>Health data handling:</strong> While Leafprint is not a medical device, we recognize that some users track cannabis use for health-related purposes (e.g., pain management, anxiety relief). We treat all mood, effect, and health-related entries with the same sensitivity as protected health information, even where not legally required to do so</li>
+        <li><strong>Anonymous usage:</strong> You can use Leafprint with a fully anonymous account. No email, no name, no identifying information required</li>
+        <li><strong>Local-first by design:</strong> Your most sensitive data (journal entries) never leaves your device unless you choose otherwise</li>
+      </ul>
+
+      <!-- 8. Children's Privacy -->
+      <h2 id="childrens-privacy">8. Children's Privacy</h2>
+      <p>Leafprint is <strong>not intended for use by anyone under the age of 18</strong>. In jurisdictions where the legal age for cannabis use is 21, Leafprint is not intended for anyone under the age of 21.</p>
+      <p>We do not knowingly collect personal information from minors. If we learn that we have collected personal information from a person under the applicable minimum age, we will take immediate steps to delete that information.</p>
+      <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us at the information provided in the <a href="#contact">Contact</a> section below.</p>
+
+      <!-- 9. Data Retention -->
+      <h2 id="data-retention">9. Data Retention</h2>
+      <p>We retain your data according to the following principles:</p>
+      <ul>
+        <li><strong>Local data:</strong> Data stored on your device persists until you delete it within the app or uninstall the application</li>
+        <li><strong>Cloud-synced data:</strong> If cloud sync is enabled, your data is retained in Firebase/Firestore until you delete your account or request data deletion. Upon account deletion, all associated data is permanently removed within 30 days</li>
+        <li><strong>Account data:</strong> If you create an account but do not use the Service for 24 consecutive months, we may send a notification and subsequently delete inactive accounts and their associated data</li>
+        <li><strong>Analytics data:</strong> Anonymized analytics data may be retained indefinitely as it cannot be tied to an individual user</li>
+        <li><strong>Backup data:</strong> Cloud backups may persist in encrypted backup systems for up to 90 days after deletion before being permanently purged</li>
+      </ul>
+
+      <!-- 10. Cookies and Tracking -->
+      <h2 id="cookies-tracking">10. Cookies and Tracking</h2>
+      <p>This section applies to the Leafprint web application and website (leafprint.app).</p>
+
+      <h3>10.1 Cookies We Use</h3>
+      <ul>
+        <li><strong>Essential cookies:</strong> Required for authentication, session management, and core functionality. These cannot be disabled</li>
+        <li><strong>Analytics cookies:</strong> Used to collect anonymized usage data to understand how visitors interact with our website. These can be opted out of</li>
+        <li><strong>Advertising cookies:</strong> Used by our ad partners (Mantis Ads, MediaJel) for contextual ad delivery and campaign measurement. These can be opted out of</li>
+      </ul>
+
+      <h3>10.2 Managing Cookies</h3>
+      <p>You can manage cookies through:</p>
+      <ul>
+        <li>Your browser settings (blocking or deleting cookies)</li>
+        <li>Our cookie consent banner (displayed on first visit)</li>
+        <li>Specific opt-out mechanisms provided by our analytics and advertising partners</li>
+      </ul>
+
+      <h3>10.3 Do Not Track</h3>
+      <p>Leafprint respects the "Do Not Track" (DNT) browser signal. When we detect a DNT signal, we disable non-essential analytics and advertising cookies.</p>
+
+      <!-- 11. Changes -->
+      <h2 id="changes">11. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make changes:</p>
+      <ul>
+        <li>We will update the "Effective Date" at the top of this page</li>
+        <li>For material changes, we will provide prominent notice within the app (e.g., an in-app notification or banner)</li>
+        <li>If you have an account with an email address, we will send an email notification for significant changes</li>
+        <li>Your continued use of the Service after the effective date of any changes constitutes your acceptance of the updated policy</li>
+      </ul>
+      <p>We encourage you to review this Privacy Policy periodically.</p>
+
+      <!-- 12. Contact -->
+      <h2 id="contact">12. Contact Information</h2>
+      <p>If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:privacy@leafprint.app">privacy@leafprint.app</a></li>
+        <li><strong>General Support:</strong> <a href="mailto:support@leafprint.app">support@leafprint.app</a></li>
+      </ul>
+      <p>For GDPR-related inquiries, you may also contact our Data Protection Officer at <a href="mailto:dpo@leafprint.app">dpo@leafprint.app</a>.</p>
+      <p>We will respond to all privacy-related requests within 30 days (or sooner where required by applicable law).</p>
+
+      <div class="policy-highlight">
+        <p>By using Leafprint, you acknowledge that you have read, understood, and agree to this Privacy Policy. If you do not agree, please discontinue use of the Service. See also our <a href="/tos">Terms of Service</a>.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- --- Footer --- -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+              <path d="M16 2C16 2 8 8 8 16C8 20.4 11.6 24 16 24C20.4 24 24 20.4 24 16C24 8 16 2 16 2Z" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+              <path d="M16 6V22" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+            </svg>
+            Leafprint
+          </a>
+          <p>The luxury cannabis journal for connoisseurs and patients. Track, discover, and curate your experience.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#lineage">Lineage Map</a></li>
+            <li><a href="/#ai">AI Engine</a></li>
+            <li><a href="/#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/tos">Terms of Service</a></li>
+            <li><a href="#">Age Verification</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leafprint. All rights reserved. Must be 21+ in recreational states, 18+ with medical card.</p>
+        <div class="footer-legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/tos">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- Scripts --- -->
+  <script>
+    // Scroll-aware nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const navHeight = nav.offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
