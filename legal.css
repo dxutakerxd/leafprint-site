@@ -1,0 +1,153 @@
+/* Legal copy is retained; the shared shell follows the current product identity. */
+.legal-header {
+  position: relative;
+  height: 90px;
+}
+.legal-header::after {
+  display: none;
+}
+.legal-header .text-link {
+  color: var(--gold);
+}
+.container {
+  width: min(840px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.policy-hero,
+.legal-hero {
+  padding: 75px 0 45px;
+}
+.policy-hero h1,
+.legal-hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+.text-gold,
+.section-number {
+  color: var(--mint);
+}
+.effective-date {
+  font: 11px/1.7 var(--mono);
+  color: var(--muted);
+  margin-top: 22px;
+}
+.legal-intro {
+  margin-top: 30px;
+}
+.policy-body,
+.legal-content {
+  padding-bottom: 70px;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.policy-body h2,
+.legal-content h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 45px 0 20px;
+  letter-spacing: -0.035em;
+}
+.policy-body h3,
+.legal-content h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 27px 0 12px;
+}
+.policy-body p,
+.legal-content p {
+  margin: 14px 0;
+}
+.policy-body ul,
+.policy-body ol,
+.legal-content ul,
+.legal-content ol {
+  padding-left: 24px;
+  color: var(--secondary);
+}
+.policy-body li,
+.legal-content li {
+  padding-left: 4px;
+  margin-block: 9px;
+}
+.policy-body a,
+.legal-content a {
+  color: var(--gold);
+  text-underline-offset: 4px;
+}
+.policy-body a:hover,
+.legal-content a:hover {
+  text-decoration: underline;
+}
+.policy-body strong,
+.legal-content strong {
+  color: var(--paper);
+  font-weight: 700;
+}
+.policy-highlight,
+.legal-callout {
+  background: var(--raised);
+  padding: 18px 25px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 7px 7px 0;
+  margin-block: 25px;
+}
+.policy-toc,
+.toc {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 25px 30px;
+  margin-bottom: 40px;
+}
+.policy-toc h3,
+.toc h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+.policy-toc ol,
+.toc ol {
+  columns: 2;
+  column-gap: 30px;
+  font-size: 13px;
+}
+.policy-toc li,
+.toc li {
+  break-inside: avoid;
+}
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+  .legal-header {
+    height: 78px;
+  }
+  .legal-header .text-link {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .policy-hero,
+  .legal-hero {
+    padding-top: 48px;
+  }
+  .policy-toc ol,
+  .toc ol {
+    columns: 1;
+  }
+  .policy-toc,
+  .toc {
+    padding: 22px;
+  }
+  .policy-body h2,
+  .legal-content h2 {
+    font-size: 23px;
+  }
+  .policy-body,
+  .legal-content {
+    font-size: 14px;
+  }
+  .policy-highlight,
+  .legal-callout {
+    padding: 15px 20px;
+  }
+}

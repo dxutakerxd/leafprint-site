@@ -1,1386 +1,589 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leafprint — Your Cannabis, Curated.</title>
-  <meta name="description" content="Leafprint is the luxury cannabis journal app with AI-powered strain recommendations, interactive lineage maps, and smart session tracking. Download free on iOS and Android.">
-  <meta name="keywords" content="cannabis app, strain tracker, cannabis journal, weed tracker, strain lineage, AI cannabis recommendations, terpene tracker, cannabis diary">
-  <meta name="author" content="Leafprint">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Leafprint — Your Cannabis, Curated.">
-  <meta property="og:description" content="The luxury cannabis journal with AI recommendations, interactive lineage maps, and smart tracking. Free on iOS & Android.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://leafprint.app">
-  <meta property="og:image" content="/og-image.png">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Leafprint — Your Cannabis, Curated.">
-  <meta name="twitter:description" content="The luxury cannabis journal with AI recommendations, interactive lineage maps, and smart tracking.">
-  <meta name="twitter:image" content="/og-image.png">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://leafprint.app">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    /* ─── Reset & Base ─── */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --obsidian: #0D0D0D;
-      --obsidian-light: #141414;
-      --obsidian-card: #1A1A1A;
-      --gold: #D4AF37;
-      --gold-dim: rgba(212, 175, 55, 0.15);
-      --gold-glow: rgba(212, 175, 55, 0.3);
-      --forest: #1B4332;
-      --forest-light: #2D6A4F;
-      --ivory: #F5F5DC;
-      --ivory-dim: rgba(245, 245, 220, 0.7);
-      --ivory-muted: rgba(245, 245, 220, 0.4);
-      --indica: #8B5CF6;
-      --sativa: #9DC183;
-      --hybrid: #CC5500;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--obsidian);
-      color: var(--ivory);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--gold); text-decoration: none; transition: opacity 0.2s; }
-    a:hover { opacity: 0.8; }
-
-    /* ─── Utility ─── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .text-gold { color: var(--gold); }
-    .text-muted { color: var(--ivory-muted); }
-    .font-serif { font-family: var(--font-serif); }
-    .font-mono { font-family: var(--font-mono); }
-
-    /* ─── Navigation ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 20px 0;
-      background: rgba(13, 13, 13, 0.8);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.08);
-      transition: padding 0.3s;
-    }
-
-    nav.scrolled { padding: 12px 0; }
-
-    nav .container {
-      display: flex; align-items: center; justify-content: space-between;
-    }
-
-    .nav-logo {
-      display: flex; align-items: center; gap: 12px;
-      font-family: var(--font-serif);
-      font-size: 1.5rem; font-weight: 600;
-      color: var(--ivory);
-    }
-
-    .nav-logo svg { width: 32px; height: 32px; }
-
-    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-    .nav-links a { color: var(--ivory-dim); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; }
-    .nav-links a:hover { color: var(--gold); opacity: 1; }
-
-    .nav-cta {
-      background: var(--gold);
-      color: var(--obsidian);
-      padding: 10px 24px;
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 0.875rem;
-      border: none; cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px var(--gold-glow);
-      color: var(--obsidian);
-      opacity: 1;
-    }
-
-    .nav-mobile-toggle { display: none; background: none; border: none; color: var(--ivory); cursor: pointer; }
-
-    /* ─── Hero ─── */
-    .hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 120px 0 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; top: -50%; right: -20%;
-      width: 800px; height: 800px;
-      background: radial-gradient(circle, var(--gold-dim) 0%, transparent 70%);
-      pointer-events: none;
-      animation: heroGlow 8s ease-in-out infinite alternate;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute; bottom: -30%; left: -10%;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(27, 67, 50, 0.2) 0%, transparent 70%);
-      pointer-events: none;
-      animation: heroGlow 10s ease-in-out 2s infinite alternate;
-    }
-
-    @keyframes heroGlow {
-      0% { opacity: 0.5; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.1); }
-    }
-
-    .hero .container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-      position: relative; z-index: 1;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      padding: 6px 16px;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-    }
-
-    .hero-badge .dot {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 600;
-      line-height: 1.1;
-      margin-bottom: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--ivory-dim);
-      max-width: 480px;
-      margin-bottom: 40px;
-      line-height: 1.7;
-    }
-
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold);
-      color: var(--obsidian);
-      padding: 16px 32px;
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 1rem;
-      border: none; cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px var(--gold-glow);
-      color: var(--obsidian); opacity: 1;
-    }
-
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent;
-      color: var(--ivory);
-      padding: 16px 32px;
-      border-radius: 100px;
-      font-weight: 500;
-      font-size: 1rem;
-      border: 1px solid rgba(245, 245, 220, 0.15);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: var(--gold-dim);
-      color: var(--ivory); opacity: 1;
-    }
-
-    .hero-visual {
-      display: flex; justify-content: center; align-items: center;
-      position: relative;
-    }
-
-    .phone-mockup {
-      width: 300px; height: 620px;
-      background: var(--obsidian-card);
-      border-radius: 40px;
-      border: 2px solid rgba(245, 245, 220, 0.08);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 60px var(--gold-dim);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .phone-mockup-inner {
-      padding: 48px 20px 20px;
-      height: 100%;
-      display: flex; flex-direction: column;
-    }
-
-    .phone-notch {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      width: 120px; height: 28px;
-      background: var(--obsidian);
-      border-radius: 20px;
-    }
-
-    .mock-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .mock-header h3 {
-      font-family: var(--font-serif);
-      font-size: 1.25rem; color: var(--ivory);
-    }
-
-    .mock-header p {
-      font-size: 0.7rem; color: var(--ivory-muted);
-      margin-top: 2px;
-    }
-
-    .mock-strain-card {
-      background: rgba(245, 245, 220, 0.04);
-      border: 1px solid rgba(245, 245, 220, 0.06);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .mock-strain-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .mock-strain-name { font-weight: 600; font-size: 0.9rem; }
-    .mock-strain-type {
-      font-size: 0.65rem; font-weight: 600;
-      padding: 3px 8px; border-radius: 100px;
-      text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .type-indica { background: rgba(139,92,246,0.15); color: var(--indica); }
-    .type-sativa { background: rgba(157,193,131,0.15); color: var(--sativa); }
-    .type-hybrid { background: rgba(204,85,0,0.15); color: var(--hybrid); }
-
-    .mock-strain-meta {
-      display: flex; gap: 12px;
-      font-size: 0.7rem; color: var(--ivory-muted);
-    }
-
-    .mock-strain-meta span { font-family: var(--font-mono); }
-
-    .mock-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; }
-
-    .mock-tabs {
-      margin-top: auto;
-      display: flex; justify-content: space-around;
-      padding: 12px 0;
-      border-top: 1px solid rgba(245, 245, 220, 0.06);
-    }
-
-    .mock-tab {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 0.55rem; color: var(--ivory-muted);
-    }
-
-    .mock-tab.active { color: var(--gold); }
-
-    .mock-tab-icon {
-      width: 20px; height: 20px;
-      border-radius: 6px;
-      background: rgba(245, 245, 220, 0.06);
-    }
-
-    .mock-tab.active .mock-tab-icon {
-      background: var(--gold-dim);
-    }
-
-    /* ─── Stats Bar ─── */
-    .stats-bar {
-      padding: 60px 0;
-      border-top: 1px solid rgba(245, 245, 220, 0.04);
-      border-bottom: 1px solid rgba(245, 245, 220, 0.04);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 40px;
-      text-align: center;
-    }
-
-    .stat-item h3 {
-      font-family: var(--font-serif);
-      font-size: 2.5rem;
-      font-weight: 600;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .stat-item p {
-      font-size: 0.8rem;
-      color: var(--ivory-muted);
-      margin-top: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    /* ─── Features ─── */
-    .features {
-      padding: 120px 0;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      font-weight: 600;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      max-width: 600px;
-    }
-
-    .section-desc {
-      font-size: 1.05rem;
-      color: var(--ivory-dim);
-      max-width: 560px;
-      margin-bottom: 64px;
-      line-height: 1.7;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--obsidian-card);
-      border: 1px solid rgba(245, 245, 220, 0.05);
-      border-radius: 20px;
-      padding: 36px 28px;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .feature-card:hover {
-      border-color: rgba(212, 175, 55, 0.2);
-      transform: translateY(-4px);
-    }
-
-    .feature-icon {
-      width: 48px; height: 48px;
-      background: var(--gold-dim);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 20px;
-      font-size: 1.25rem;
-    }
-
-    .feature-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--ivory-muted);
-      line-height: 1.6;
-    }
-
-    /* ─── Lineage Section ─── */
-    .lineage-section {
-      padding: 120px 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .lineage-section::before {
-      content: '';
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(27, 67, 50, 0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .lineage-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-      position: relative; z-index: 1;
-    }
-
-    .lineage-visual {
-      display: flex; justify-content: center; align-items: center;
-    }
-
-    .lineage-map-mock {
-      width: 100%; max-width: 480px;
-      aspect-ratio: 1;
-      background: var(--obsidian-card);
-      border-radius: 24px;
-      border: 1px solid rgba(245, 245, 220, 0.06);
-      position: relative;
-      overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .lineage-rings {
-      position: relative;
-      width: 360px; height: 360px;
-    }
-
-    .ring {
-      position: absolute;
-      border: 1px solid rgba(245, 245, 220, 0.06);
-      border-radius: 50%;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .ring-1 { width: 100px; height: 100px; }
-    .ring-2 { width: 200px; height: 200px; }
-    .ring-3 { width: 300px; height: 300px; }
-
-    .node {
-      position: absolute;
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.55rem; font-weight: 700;
-      top: 50%; left: 50%;
-      letter-spacing: 0.02em;
-    }
-
-    .node-center {
-      width: 52px; height: 52px;
-      background: var(--gold);
-      color: var(--obsidian);
-      margin-left: -26px; margin-top: -26px;
-      font-size: 0.6rem;
-      box-shadow: 0 0 30px var(--gold-glow);
-      z-index: 2;
-    }
-
-    .node-indica {
-      background: rgba(139, 92, 246, 0.2);
-      border: 1.5px solid var(--indica);
-      color: var(--indica);
-      border-radius: 40%;
-    }
-
-    .node-sativa {
-      background: rgba(157, 193, 131, 0.2);
-      border: 1.5px solid var(--sativa);
-      color: var(--sativa);
-      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
-      border: none; border-radius: 0;
-    }
-
-    .node-hybrid {
-      background: rgba(204, 85, 0, 0.2);
-      border: 1.5px solid var(--hybrid);
-      color: var(--hybrid);
-      transform: translate(-50%, -50%) rotate(45deg);
-      border-radius: 4px;
-    }
-
-    .node-hybrid span { transform: rotate(-45deg); }
-
-    .n1 { margin-left: -80px; margin-top: -70px; }
-    .n2 { margin-left: 50px; margin-top: -50px; }
-    .n3 { margin-left: -100px; margin-top: 30px; }
-    .n4 { margin-left: 70px; margin-top: 50px; }
-    .n5 { margin-left: -40px; margin-top: -120px; }
-    .n6 { margin-left: 100px; margin-top: -90px; }
-    .n7 { margin-left: -130px; margin-top: -30px; }
-    .n8 { margin-left: 120px; margin-top: 10px; }
-
-    .lineage-content .feature-list { list-style: none; margin-top: 32px; }
-
-    .lineage-content .feature-list li {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 12px 0;
-      font-size: 0.95rem;
-      color: var(--ivory-dim);
-    }
-
-    .lineage-content .feature-list li::before {
-      content: '';
-      width: 8px; height: 8px;
-      min-width: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      margin-top: 8px;
-    }
-
-    /* ─── AI Section ─── */
-    .ai-section {
-      padding: 120px 0;
-      background: linear-gradient(180deg, transparent 0%, rgba(27, 67, 50, 0.08) 50%, transparent 100%);
-    }
-
-    .ai-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .ai-card-demo {
-      background: var(--obsidian-card);
-      border: 1px solid rgba(245, 245, 220, 0.06);
-      border-radius: 20px;
-      padding: 32px;
-      max-width: 420px;
-    }
-
-    .ai-card-header {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(245, 245, 220, 0.06);
-    }
-
-    .ai-sparkle {
-      width: 36px; height: 36px;
-      background: var(--gold-dim);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-    }
-
-    .ai-card-header h4 {
-      font-family: var(--font-serif);
-      font-size: 1.1rem;
-    }
-
-    .ai-card-header span {
-      font-size: 0.7rem;
-      color: var(--ivory-muted);
-    }
-
-    .ai-rec {
-      padding: 16px;
-      background: rgba(245, 245, 220, 0.02);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      border-left: 3px solid var(--gold);
-    }
-
-    .ai-rec-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .ai-rec-name { font-weight: 600; font-size: 0.95rem; }
-
-    .ai-rec-match {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--sativa);
-      font-weight: 600;
-    }
-
-    .ai-rec-reason {
-      font-size: 0.8rem;
-      color: var(--ivory-muted);
-      line-height: 1.5;
-      font-style: italic;
-    }
-
-    .ai-content .feature-list { list-style: none; margin-top: 32px; }
-
-    .ai-content .feature-list li {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 12px 0;
-      font-size: 0.95rem;
-      color: var(--ivory-dim);
-    }
-
-    .ai-content .feature-list li::before {
-      content: '';
-      width: 8px; height: 8px;
-      min-width: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      margin-top: 8px;
-    }
-
-    /* ─── Journal Section ─── */
-    .journal-section {
-      padding: 120px 0;
-    }
-
-    .journal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .journal-mock {
-      background: var(--obsidian-card);
-      border: 1px solid rgba(245, 245, 220, 0.06);
-      border-radius: 20px;
-      padding: 32px;
-      max-width: 440px;
-    }
-
-    .calendar-mock {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .cal-day-label {
-      font-size: 0.6rem;
-      color: var(--ivory-muted);
-      text-align: center;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .cal-day {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.7rem;
-      color: var(--ivory-muted);
-      background: rgba(245, 245, 220, 0.02);
-    }
-
-    .cal-day.active {
-      background: var(--gold-dim);
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .cal-day.today {
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-
-    .cal-day.intensity-1 { background: rgba(212, 175, 55, 0.08); }
-    .cal-day.intensity-2 { background: rgba(212, 175, 55, 0.15); }
-    .cal-day.intensity-3 { background: rgba(212, 175, 55, 0.25); }
-
-    .journal-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .j-stat {
-      background: rgba(245, 245, 220, 0.03);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .j-stat-val {
-      font-family: var(--font-mono);
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--gold);
-    }
-
-    .j-stat-label {
-      font-size: 0.65rem;
-      color: var(--ivory-muted);
-      margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* ─── CTA Section ─── */
-    .cta-section {
-      padding: 120px 0;
-      text-align: center;
-      position: relative;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 800px; height: 400px;
-      background: radial-gradient(ellipse, var(--gold-dim) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-section .container { position: relative; z-index: 1; }
-
-    .cta-section h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .cta-section p {
-      font-size: 1.1rem;
-      color: var(--ivory-dim);
-      max-width: 520px;
-      margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-
-    .cta-actions {
-      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
-    }
-
-    .store-badge {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--obsidian-card);
-      border: 1px solid rgba(245, 245, 220, 0.1);
-      padding: 14px 28px;
-      border-radius: 14px;
-      transition: border-color 0.3s, transform 0.2s;
-    }
-
-    .store-badge:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-      opacity: 1;
-    }
-
-    .store-badge-text {
-      text-align: left;
-    }
-
-    .store-badge-text span {
-      display: block;
-      font-size: 0.65rem;
-      color: var(--ivory-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .store-badge-text strong {
-      font-size: 1.05rem;
-      color: var(--ivory);
-    }
-
-    /* ─── Footer ─── */
-    footer {
-      padding: 60px 0 40px;
-      border-top: 1px solid rgba(245, 245, 220, 0.05);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
-
-    .footer-brand .nav-logo { margin-bottom: 16px; }
-
-    .footer-brand p {
-      font-size: 0.85rem;
-      color: var(--ivory-muted);
-      line-height: 1.6;
-      max-width: 280px;
-    }
-
-    .footer-col h4 {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ivory);
-      margin-bottom: 16px;
-    }
-
-    .footer-col ul { list-style: none; }
-
-    .footer-col ul li { margin-bottom: 10px; }
-
-    .footer-col ul a {
-      font-size: 0.85rem;
-      color: var(--ivory-muted);
-      transition: color 0.2s;
-    }
-
-    .footer-col ul a:hover { color: var(--gold); }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 24px;
-      border-top: 1px solid rgba(245, 245, 220, 0.05);
-      font-size: 0.8rem;
-      color: var(--ivory-muted);
-    }
-
-    .footer-legal { display: flex; gap: 24px; }
-
-    /* ─── Responsive ─── */
-    @media (max-width: 1024px) {
-      .hero .container { grid-template-columns: 1fr; text-align: center; }
-      .hero p { margin-left: auto; margin-right: auto; }
-      .hero-actions { justify-content: center; }
-      .hero-visual { order: -1; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .lineage-grid, .ai-grid, .journal-grid { grid-template-columns: 1fr; text-align: center; }
-      .section-title, .section-desc { margin-left: auto; margin-right: auto; }
-      .lineage-visual, .ai-card-demo, .journal-mock { margin: 0 auto; }
-      .lineage-content .feature-list,
-      .ai-content .feature-list { max-width: 500px; margin-left: auto; margin-right: auto; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .nav-mobile-toggle { display: block; }
-      .features-grid { grid-template-columns: 1fr; }
-      .phone-mockup { width: 260px; height: 540px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
-      .footer-legal { flex-wrap: wrap; justify-content: center; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    }
-
-    @media (max-width: 480px) {
-      .hero { padding: 100px 0 60px; }
-      .hero-actions { flex-direction: column; align-items: center; }
-      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-      .cta-actions { flex-direction: column; align-items: center; }
-      .store-badge { width: 100%; justify-content: center; }
-    }
-
-    /* ─── Animations ─── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ─── Schema ─── */
-  </style>
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "Leafprint",
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "HealthApplication",
-    "description": "Luxury cannabis journal app with AI-powered strain recommendations, interactive lineage maps, and smart session tracking.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "120"
-    }
-  }
-  </script>
-</head>
-<body>
-
-  <!-- ─── Navigation ─── -->
-  <nav id="nav">
-    <div class="container">
-      <a href="/" class="nav-logo">
-        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 2C16 2 8 8 8 16C8 20.4 11.6 24 16 24C20.4 24 24 20.4 24 16C24 8 16 2 16 2Z" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
-          <path d="M16 6V22" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
-          <path d="M12 10C14 12 16 14 16 14" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
-          <path d="M20 10C18 12 16 14 16 14" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
-          <path d="M11 14C13 15 16 16 16 16" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
-          <path d="M21 14C19 15 16 16 16 16" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
-        </svg>
-        Leafprint
-      </a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#lineage">Lineage Map</a></li>
-        <li><a href="#ai">AI Engine</a></li>
-        <li><a href="#journal">Journal</a></li>
-      </ul>
-      <a href="#download" class="nav-cta">Get Early Access</a>
-      <button class="nav-mobile-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ─── Hero ─── -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge"><span class="dot"></span> Now in Early Access</div>
-        <h1>Your Cannabis,<br><span class="text-gold">Curated.</span></h1>
-        <p>The luxury cannabis journal with AI-powered recommendations, interactive strain lineage maps, and intelligent session tracking. Built for connoisseurs and patients alike.</p>
-        <div class="hero-actions">
-          <a href="#download" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            Download Free
-          </a>
-          <a href="#features" class="btn-secondary">Explore Features</a>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102326" />
+    <title>Leafprint — Your experiences. Naturally connected.</title>
+    <meta
+      name="description"
+      content="Your personal cannabis journal and botanical lineage atlas. Remember your experiences, explore strain genetics, and see your journey grow. Built for Solana Mobile."
+    />
+    <link rel="canonical" href="https://leafprint-site.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://leafprint-site.vercel.app/" />
+    <meta property="og:title" content="Leafprint — Your experiences. Naturally connected." />
+    <meta
+      property="og:description"
+      content="A cannabis journal and lineage atlas that grows with you. Discover Leafprint for Solana Mobile."
+    />
+    <meta property="og:image" content="https://leafprint-site.vercel.app/assets/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="600" />
+    <meta
+      property="og:image:alt"
+      content="Leafprint: a mint fingerprint leaf with golden branches on a botanical atlas."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Leafprint — Your experiences. Naturally connected." />
+    <meta
+      name="twitter:description"
+      content="Your personal cannabis journal and botanical lineage atlas. Built for Solana Mobile."
+    />
+    <meta name="twitter:image" content="https://leafprint-site.vercel.app/assets/social.png" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="preload" as="image" href="/assets/leafprint-mark.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Leafprint",
+        "operatingSystem": "Android",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "LifestyleApplication",
+        "description": "A personal cannabis journal with strain discovery, a botanical lineage atlas, and optional Solana premium subscriptions.",
+        "url": "https://leafprint-site.vercel.app/",
+        "image": "https://leafprint-site.vercel.app/assets/social.png",
+        "author": {
+          "@type": "Organization",
+          "name": "Satzquatch",
+          "url": "https://www.satzquatch.com/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="header">
+      <a class="brand" href="#top" aria-label="Leafprint home"
+        ><img src="/assets/leafprint-icon.webp" width="44" height="44" alt="" /><span
+          >Leafprint<span class="brand-dot">.</span></span
+        ></a
+      >
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#journal">The journal</a><a href="#lineage">The atlas</a
+        ><a href="#discover">Made for you</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="motion-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Reduce motion"
+          title="Reduce motion"
+        >
+          <span class="motion-icon" aria-hidden="true">≈</span
+          ><span class="motion-text">Motion on</span>
+        </button>
+        <a class="button button-small" href="#download"
+          >Get Leafprint <span aria-hidden="true">↗</span></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span>
+        </button>
       </div>
-      <div class="hero-visual">
-        <div class="phone-mockup">
-          <div class="phone-notch"></div>
-          <div class="phone-mockup-inner">
-            <div class="mock-header">
-              <h3>Strains</h3>
-              <p>52 strains available</p>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-contours" aria-hidden="true"></div>
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot"></span> A cannabis journal. A personal atlas.
+            </p>
+            <h1 id="hero-title">Every leaf<br />has a story.<br /><span>Make it yours.</span></h1>
+            <p class="hero-description">
+              Remember the little details. Follow the roots.<br class="desktop-break" />
+              Turn your experiences into a world of your own.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#download"
+                >Find it on Solana Mobile <span aria-hidden="true">↗</span></a
+              ><a class="text-link" href="#journal"
+                >Step inside <span aria-hidden="true">↓</span></a
+              >
             </div>
-            <div class="mock-strain-card">
-              <div class="mock-strain-top">
-                <span class="mock-strain-name">Blue Dream</span>
-                <span class="mock-strain-type type-hybrid">Hybrid</span>
-              </div>
-              <div class="mock-strain-meta">
-                <span>THC 21%</span>
-                <span>CBD 2%</span>
-              </div>
-              <div class="mock-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            </div>
-            <div class="mock-strain-card">
-              <div class="mock-strain-top">
-                <span class="mock-strain-name">OG Kush</span>
-                <span class="mock-strain-type type-indica">Indica</span>
-              </div>
-              <div class="mock-strain-meta">
-                <span>THC 23%</span>
-                <span>CBD 0.3%</span>
-              </div>
-              <div class="mock-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-            </div>
-            <div class="mock-strain-card">
-              <div class="mock-strain-top">
-                <span class="mock-strain-name">Jack Herer</span>
-                <span class="mock-strain-type type-sativa">Sativa</span>
-              </div>
-              <div class="mock-strain-meta">
-                <span>THC 18%</span>
-                <span>CBD 1%</span>
-              </div>
-              <div class="mock-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            </div>
-            <div class="mock-tabs">
-              <div class="mock-tab"><div class="mock-tab-icon"></div>Home</div>
-              <div class="mock-tab"><div class="mock-tab-icon"></div>Lineage</div>
-              <div class="mock-tab active"><div class="mock-tab-icon"></div>Strains</div>
-              <div class="mock-tab"><div class="mock-tab-icon"></div>Journal</div>
-              <div class="mock-tab"><div class="mock-tab-icon"></div>Profile</div>
-            </div>
+            <p class="availability">Android · Solana dApp Store · For adults 21+</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Stats ─── -->
-  <section class="stats-bar fade-in">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <h3>50+</h3>
-          <p>Strain Profiles</p>
-        </div>
-        <div class="stat-item">
-          <h3>100%</h3>
-          <p>Free to Use</p>
-        </div>
-        <div class="stat-item">
-          <h3>AI</h3>
-          <p>Powered Recs</p>
-        </div>
-        <div class="stat-item">
-          <h3>60fps</h3>
-          <p>Butter Smooth</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Features ─── -->
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-label fade-in">Core Features</div>
-      <h2 class="section-title fade-in">Everything you need to<br>elevate your experience</h2>
-      <p class="section-desc fade-in">Leafprint combines precision tracking, deep cannabis knowledge, and personalized intelligence into one beautifully crafted app.</p>
-      <div class="features-grid">
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><path d="M12 2C12 2 6 8 6 14a6 6 0 1012 0c0-6-6-12-6-12z"/></svg>
-          </div>
-          <h3>Strain Library</h3>
-          <p>Browse 50+ detailed strain profiles with THC/CBD percentages, terpene breakdowns, effects, flavors, and growing information.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8l2.8-2.8M17 7l2.8-2.8"/></svg>
-          </div>
-          <h3>Interactive Lineage</h3>
-          <p>Explore strain genetics through a radial family tree. Pinch, zoom, and discover the parents and descendants of every strain.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
-          </div>
-          <h3>AI Recommendations</h3>
-          <p>Get personalized strain suggestions powered by AI that learns from your journal entries, ratings, and preferences.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M16 2v4M8 2v4"/></svg>
-          </div>
-          <h3>Session Journal</h3>
-          <p>Log sessions in seconds with the calendar-first design. Track effects, moods, methods, ratings, and discover your patterns.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <h3>Gamification</h3>
-          <p>Earn XP, unlock achievements, maintain streaks, and level up your cannabis knowledge through engagement and exploration.</p>
-        </div>
-        <div class="feature-card fade-in">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Privacy First</h3>
-          <p>Offline-first architecture with optional sync. Anonymous accounts, local data storage, and exportable records for your doctor.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Lineage Map ─── -->
-  <section class="lineage-section" id="lineage">
-    <div class="container">
-      <div class="lineage-grid">
-        <div class="lineage-visual fade-in">
-          <div class="lineage-map-mock">
-            <div class="lineage-rings">
-              <div class="ring ring-1"></div>
-              <div class="ring ring-2"></div>
-              <div class="ring ring-3"></div>
-              <div class="node node-center">OG Kush</div>
-              <div class="node node-indica n1">Hindu K</div>
-              <div class="node node-sativa n2">Chemdwg</div>
-              <div class="node node-hybrid n3"><span>GSC</span></div>
-              <div class="node node-hybrid n4"><span>Headband</span></div>
-              <div class="node node-indica n5">Lemon T</div>
-              <div class="node node-sativa n6">Thai</div>
-              <div class="node node-indica n7">Afghan</div>
-              <div class="node node-hybrid n8"><span>SFV OG</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="lineage-content">
-          <div class="section-label fade-in">Hero Feature</div>
-          <h2 class="section-title fade-in">Trace every strain<br>to its roots</h2>
-          <p class="section-desc fade-in">The first interactive cannabis lineage map. Explore genetic family trees with intuitive gestures and beautiful visualizations.</p>
-          <ul class="feature-list fade-in">
-            <li>Radial tree layout with parents, grandparents, and descendants</li>
-            <li>Unique shapes and colors for Indica, Sativa, and Hybrid strains</li>
-            <li>Pinch-to-zoom with physics-based momentum and inertia</li>
-            <li>Mystery nodes for unknown or disputed genetic origins</li>
-            <li>Export lineage snapshots as shareable images</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── AI Section ─── -->
-  <section class="ai-section" id="ai">
-    <div class="container">
-      <div class="ai-grid">
-        <div class="ai-content">
-          <div class="section-label fade-in">Intelligence</div>
-          <h2 class="section-title fade-in">AI that knows<br>your palate</h2>
-          <p class="section-desc fade-in">After just two journal entries, Leafprint's AI engine builds a profile of your preferences and recommends strains tailored to your taste.</p>
-          <ul class="feature-list fade-in">
-            <li>Analyzes your ratings, notes, and effect preferences</li>
-            <li>Returns match scores and predicted ratings for each suggestion</li>
-            <li>Explains why each strain was recommended in plain language</li>
-            <li>Gets smarter with every session you log</li>
-          </ul>
-        </div>
-        <div class="fade-in">
-          <div class="ai-card-demo">
-            <div class="ai-card-header">
-              <div class="ai-sparkle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#D4AF37"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
-              </div>
-              <div>
-                <h4>Your Recommendations</h4>
-                <span>Based on 12 journal entries</span>
-              </div>
-            </div>
-            <div class="ai-rec">
-              <div class="ai-rec-top">
-                <span class="ai-rec-name">Wedding Cake</span>
-                <span class="ai-rec-match">94% match</span>
-              </div>
-              <p class="ai-rec-reason">"You love earthy indicas with body relaxation. This strain's vanilla-pepper terpene profile aligns perfectly with your top-rated sessions."</p>
-            </div>
-            <div class="ai-rec">
-              <div class="ai-rec-top">
-                <span class="ai-rec-name">Tangie</span>
-                <span class="ai-rec-match">89% match</span>
-              </div>
-              <p class="ai-rec-reason">"Based on your high ratings for citrus sativas during morning sessions. Great for the creative focus you noted in your journal."</p>
-            </div>
-            <div class="ai-rec">
-              <div class="ai-rec-top">
-                <span class="ai-rec-name">Gelato #33</span>
-                <span class="ai-rec-match">87% match</span>
-              </div>
-              <p class="ai-rec-reason">"A balanced hybrid matching your weekend preference for euphoria with mild relaxation. Similar terpene profile to your favorite Blue Dream."</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Journal Section ─── -->
-  <section class="journal-section" id="journal">
-    <div class="container">
-      <div class="journal-grid">
-        <div class="fade-in">
-          <div class="journal-mock">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-              <h3 style="font-family:var(--font-serif);font-size:1.2rem;">February 2026</h3>
-              <span style="font-size:0.75rem;color:var(--ivory-muted);">12 sessions</span>
-            </div>
-            <div class="calendar-mock">
-              <span class="cal-day-label">S</span><span class="cal-day-label">M</span><span class="cal-day-label">T</span><span class="cal-day-label">W</span><span class="cal-day-label">T</span><span class="cal-day-label">F</span><span class="cal-day-label">S</span>
-              <span class="cal-day"></span><span class="cal-day"></span><span class="cal-day"></span><span class="cal-day"></span><span class="cal-day"></span><span class="cal-day"></span><span class="cal-day intensity-1">1</span>
-              <span class="cal-day intensity-2">2</span><span class="cal-day active intensity-3">3</span><span class="cal-day">4</span><span class="cal-day intensity-1">5</span><span class="cal-day">6</span><span class="cal-day intensity-2">7</span><span class="cal-day today">8</span>
-              <span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span>
-              <span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day">22</span>
-              <span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day"></span>
-            </div>
-            <div class="journal-stats">
-              <div class="j-stat"><div class="j-stat-val">47</div><div class="j-stat-label">Entries</div></div>
-              <div class="j-stat"><div class="j-stat-val">18</div><div class="j-stat-label">Strains</div></div>
-              <div class="j-stat"><div class="j-stat-val">4.2</div><div class="j-stat-label">Avg Rating</div></div>
-            </div>
-          </div>
-        </div>
-        <div class="journal-content">
-          <div class="section-label fade-in">Smart Tracking</div>
-          <h2 class="section-title fade-in">Log sessions in<br>seconds, not minutes</h2>
-          <p class="section-desc fade-in">A calendar-first journal designed for speed. Quick-add entries in under 10 seconds, or go deep with detailed notes, effect tracking, and mood logging.</p>
-          <ul class="feature-list fade-in" style="list-style:none;">
-            <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:0.95rem;color:var(--ivory-dim);">
-              <span style="width:8px;height:8px;min-width:8px;background:var(--gold);border-radius:50%;margin-top:8px;"></span>
-              Heat map calendar showing session intensity patterns
-            </li>
-            <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:0.95rem;color:var(--ivory-dim);">
-              <span style="width:8px;height:8px;min-width:8px;background:var(--gold);border-radius:50%;margin-top:8px;"></span>
-              Track consumption method, mood, effects, and personal notes
-            </li>
-            <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:0.95rem;color:var(--ivory-dim);">
-              <span style="width:8px;height:8px;min-width:8px;background:var(--gold);border-radius:50%;margin-top:8px;"></span>
-              Export your data as PDF or CSV for your healthcare provider
-            </li>
-            <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:0.95rem;color:var(--ivory-dim);">
-              <span style="width:8px;height:8px;min-width:8px;background:var(--gold);border-radius:50%;margin-top:8px;"></span>
-              All data stored locally first, synced optionally
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Download CTA ─── -->
-  <section class="cta-section" id="download">
-    <div class="container">
-      <div class="section-label fade-in">Get Started</div>
-      <h2 class="fade-in">Start curating your<br><span class="text-gold">cannabis experience</span></h2>
-      <p class="fade-in">Download Leafprint free on iOS and Android. No account required. Your data stays yours.</p>
-      <div class="cta-actions fade-in">
-        <a href="#" class="store-badge" aria-label="Download on the App Store">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#F5F5DC"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-          <div class="store-badge-text">
-            <span>Download on the</span>
-            <strong>App Store</strong>
-          </div>
-        </a>
-        <a href="#" class="store-badge" aria-label="Get it on Google Play">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="#F5F5DC"><path d="M3.18 23.76c.17.1.38.15.59.13.21-.03.41-.12.57-.27l11.38-6.6-2.82-2.83L3.18 23.76zM1.55 1.92c-.2.29-.31.64-.31 1.03v18.1c0 .43.13.82.37 1.13l9.7-9.89L1.55 1.92zM21.17 10.47l-3.41-1.98-3.23 3.23 3.23 3.23 3.41-1.98c.65-.37.65-1.13 0-1.5zM14.94 7.27L4.26 1.07c-.17-.1-.37-.14-.56-.14-.16 0-.33.03-.49.1l10.14 10.14 1.59-3.9z"/></svg>
-          <div class="store-badge-text">
-            <span>Get it on</span>
-            <strong>Google Play</strong>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Footer ─── -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/" class="nav-logo">
-            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
-              <path d="M16 2C16 2 8 8 8 16C8 20.4 11.6 24 16 24C20.4 24 24 20.4 24 16C24 8 16 2 16 2Z" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
-              <path d="M16 6V22" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="specimen-orbit" viewBox="0 0 700 700" fill="none">
+              <ellipse cx="350" cy="345" rx="304" ry="276" transform="rotate(-25 350 345)" />
+              <path d="M77 471C150 609 542 651 637 262" />
+              <circle cx="633" cy="270" r="4" />
+              <circle cx="82" cy="478" r="3" />
+              <path d="M350 40V57M350 635V652M33 347H50M650 347H667" />
             </svg>
-            Leafprint
-          </a>
-          <p>The luxury cannabis journal for connoisseurs and patients. Track, discover, and curate your experience.</p>
+            <img
+              class="hero-leaf"
+              src="/assets/leafprint-mark.webp"
+              alt=""
+              width="900"
+              height="900"
+              fetchpriority="high"
+            />
+            <div class="specimen-note note-top">
+              <span class="note-line"></span>As individual as you are.
+            </div>
+            <div class="specimen-note note-bottom">
+              <span class="legend-dot hybrid"></span>Your personal botanical atlas
+            </div>
+          </div>
         </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#lineage">Lineage Map</a></li>
-            <li><a href="#ai">AI Engine</a></li>
-            <li><a href="#journal">Journal</a></li>
-          </ul>
+        <div class="hero-bottom wrap">
+          <a href="#journal" class="scroll-invitation"
+            ><span class="scroll-circle" aria-hidden="true">↓</span> Follow your own path</a
+          ><span class="edition">Leafprint 1.1.0 <span>/</span> Naturally connected</span>
         </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Press</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
+      </section>
+      <section class="intro wrap reveal" aria-labelledby="intro-title">
+        <p class="eyebrow">Your experiences. Naturally connected.</p>
+        <h2 id="intro-title">More than a strain name.<br /><span>A memory worth keeping.</span></h2>
+        <p>
+          What you tried. How it felt. What you’d return to.<br />Leafprint brings your notes and
+          the roots behind your favorite strains into one growing, personal atlas.
+        </p>
+      </section>
+      <div class="story wrap" id="features">
+        <div class="story-path" aria-hidden="true">
+          <svg viewBox="0 0 600 1600" preserveAspectRatio="none" fill="none">
+            <path
+              class="path-base"
+              d="M300 0C590 190 20 340 310 540S610 750 310 1060S20 1420 300 1600"
+            />
+            <path
+              class="path-growth"
+              pathLength="1"
+              d="M300 0C590 190 20 340 310 540S610 750 310 1060S20 1420 300 1600"
+            />
+          </svg>
         </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/tos.html">Terms of Service</a></li>
-            <li><a href="#">Age Verification</a></li>
-          </ul>
+        <div class="story-chapters">
+          <article
+            class="chapter"
+            id="journal"
+            data-screen="journal"
+            aria-labelledby="journal-title"
+          >
+            <div class="chapter-copy reveal">
+              <p class="eyebrow">
+                <span class="chapter-sprout" aria-hidden="true">↳</span> Journal / Keep the feeling
+              </p>
+              <h2 id="journal-title">
+                Small moments.<br /><span>A story only<br />you can tell.</span>
+              </h2>
+              <p>
+                A few thoughtful prompts turn a session into a memory. Record your strain, effects,
+                mood, rating, and the details you want to keep.
+              </p>
+              <ul class="feature-lines">
+                <li>Find your rhythm in a month or week calendar.</li>
+                <li>Revisit earlier entries, filtered by strain or effect.</li>
+                <li>Pick up where you left off with saved drafts.</li>
+              </ul>
+              <a class="text-link screen-link" href="/assets/journal.webp" data-gallery="2"
+                >Take a closer look <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <a
+              class="mobile-screen"
+              href="/assets/journal.webp"
+              data-gallery="2"
+              aria-label="Enlarge the Leafprint journal screenshot"
+              ><img
+                src="/assets/journal.webp"
+                width="840"
+                height="1869"
+                alt="Leafprint journal with recent entries, strain and effect filters, and a monthly calendar."
+                loading="lazy"
+            /></a>
+          </article>
+          <article
+            class="chapter"
+            id="lineage"
+            data-screen="genetics"
+            aria-labelledby="lineage-title"
+          >
+            <div class="chapter-copy reveal">
+              <p class="eyebrow">
+                <span class="chapter-sprout" aria-hidden="true">↳</span> Genetics / Follow the roots
+              </p>
+              <h2 id="lineage-title">
+                Every favorite<br />comes from<br /><span>somewhere.</span>
+              </h2>
+              <p>
+                There’s a family behind every familiar name. Explore parent strains and their
+                connections in a living botanical map, with a distinct leaf for each strain.
+              </p>
+              <ul class="feature-lines">
+                <li>Trace the genetic connections in the strain library.</li>
+                <li>Pan and zoom to see the bigger picture.</li>
+                <li>Recognize indica, sativa, and hybrid at a glance.</li>
+              </ul>
+              <div class="strain-legend">
+                <span><i class="legend-dot indica"></i>Indica</span
+                ><span><i class="legend-dot sativa"></i>Sativa</span
+                ><span><i class="legend-dot hybrid"></i>Hybrid</span>
+              </div>
+              <a class="text-link screen-link" href="/assets/genetics.webp" data-gallery="3"
+                >Explore the actual screen <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <a
+              class="mobile-screen"
+              href="/assets/genetics.webp"
+              data-gallery="3"
+              aria-label="Enlarge the Leafprint genetics screenshot"
+              ><img
+                src="/assets/genetics.webp"
+                width="840"
+                height="1869"
+                alt="Bubba Fett's botanical family tree in Leafprint, connected to Bubba Kush and Boba Fett."
+                loading="lazy"
+            /></a>
+          </article>
+          <article
+            class="chapter"
+            id="journey"
+            data-screen="journey"
+            aria-labelledby="journey-title"
+          >
+            <div class="chapter-copy reveal">
+              <p class="eyebrow">
+                <span class="chapter-sprout" aria-hidden="true">↳</span> My Journey / See it grow
+              </p>
+              <h2 id="journey-title">
+                Your own<br />little corner<br /><span>of the atlas.</span>
+              </h2>
+              <p>
+                As you journal, your strains become a map of places you’ve been. Golden paths
+                connect their genetics, giving your experiences a shape of their own.
+              </p>
+              <ul class="feature-lines">
+                <li>See the strains you’ve journaled together.</li>
+                <li>Return to familiar leaves and their session counts.</li>
+                <li>Discover connections between your favorites.</li>
+              </ul>
+              <p class="small-note">
+                Your first 3 journey strains are included free. Premium opens the full map.
+              </p>
+              <a class="text-link screen-link" href="/assets/journey.webp" data-gallery="1"
+                >See My Journey <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <a
+              class="mobile-screen"
+              href="/assets/journey.webp"
+              data-gallery="1"
+              aria-label="Enlarge the Leafprint My Journey screenshot"
+              ><img
+                src="/assets/journey.webp"
+                width="840"
+                height="1869"
+                alt="My Journey: personal strain leaves and gold genetic connections in the shipped Leafprint app."
+                loading="lazy"
+            /></a>
+          </article>
         </div>
+        <aside class="phone-stage" aria-label="Screens from the Leafprint app">
+          <div class="phone-halo" aria-hidden="true"></div>
+          <div class="stage-label">
+            <span class="status-dot"></span> Inside Leafprint <span>Android / v1.1.0</span>
+          </div>
+          <div class="phone-frame">
+            <a
+              class="screen-slide is-active"
+              data-phone="journal"
+              href="/assets/journal.webp"
+              data-gallery="2"
+              aria-label="Enlarge journal screenshot"
+              ><img
+                src="/assets/journal.webp"
+                width="840"
+                height="1869"
+                alt="The Leafprint journal calendar and recent entries."
+                loading="lazy"
+            /></a>
+            <a
+              class="screen-slide"
+              data-phone="genetics"
+              href="/assets/genetics.webp"
+              data-gallery="3"
+              aria-label="Enlarge genetics screenshot"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                src="/assets/genetics.webp"
+                width="840"
+                height="1869"
+                alt="Leafprint's interactive botanical genetics map."
+                loading="lazy"
+            /></a>
+            <a
+              class="screen-slide"
+              data-phone="journey"
+              href="/assets/journey.webp"
+              data-gallery="1"
+              aria-label="Enlarge My Journey screenshot"
+              tabindex="-1"
+              aria-hidden="true"
+              ><img
+                src="/assets/journey.webp"
+                width="840"
+                height="1869"
+                alt="Leafprint's personal My Journey map."
+                loading="lazy"
+            /></a>
+          </div>
+          <div class="stage-nav" aria-label="Explore the app">
+            <a href="#journal" class="is-active" data-stage="journal" aria-current="step">Journal</a
+            ><span></span><a href="#lineage" data-stage="genetics">Genetics</a><span></span
+            ><a href="#journey" data-stage="journey">My Journey</a>
+          </div>
+          <p class="stage-caption">Real screens. Your story will look different.</p>
+        </aside>
+      </div>
+      <section class="discover-section" id="discover" aria-labelledby="discover-title">
+        <div class="discover-inner wrap">
+          <div class="discovery-visual reveal">
+            <a
+              class="discovery-phone"
+              href="/assets/discover.webp"
+              data-gallery="0"
+              aria-label="Enlarge the strain discovery screenshot"
+              ><img
+                src="/assets/discover.webp"
+                width="840"
+                height="1869"
+                alt="The Leafprint strain atlas, with suggestions for the afternoon and genetic connections to favorites."
+                loading="lazy" /></a
+            ><a
+              class="compose-phone"
+              href="/assets/compose.webp"
+              data-gallery="4"
+              aria-label="Enlarge the journal composer screenshot"
+              ><img
+                src="/assets/compose.webp"
+                width="840"
+                height="1869"
+                alt="Guided journal entry for Trainwreck, with an option to add a personal photo and a saved draft."
+                loading="lazy" /></a
+            ><span class="photo-caption">A familiar leaf. A new perspective.</span>
+          </div>
+          <div class="discover-copy reveal">
+            <p class="eyebrow">Familiar favorites. New possibilities.</p>
+            <h2 id="discover-title">Follow your<br /><span>curiosity.</span></h2>
+            <p>
+              Your atlas is a starting point for exploration. Browse strain profiles, revisit your
+              most-journaled favorites, and find genetic relatives you haven’t met yet.
+            </p>
+            <div class="discovery-detail" id="ai">
+              <span aria-hidden="true">✧</span>
+              <div>
+                <h3>A little help finding the details.</h3>
+                <p>
+                  Use AI strain lookup to find information for a strain beyond your library. Review
+                  the result before adding it.
+                </p>
+              </div>
+            </div>
+            <div class="discovery-detail">
+              <span aria-hidden="true">⊕</span>
+              <div>
+                <h3>Make each leaf your own.</h3>
+                <p>
+                  Add a photo from your gallery, or keep the botanical illustration. Your personal
+                  strain photos stay on your device.
+                </p>
+              </div>
+            </div>
+            <a class="text-link" href="/assets/compose.webp" data-gallery="4"
+              >See the guided journal <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="personal-section wrap" aria-labelledby="personal-title">
+        <div class="personal-heading reveal">
+          <p class="eyebrow">Rooted in your own experience</p>
+          <h2 id="personal-title">Start with a note.<br /><span>Grow at your pace.</span></h2>
+          <p>
+            Start journaling without a wallet. Create an account when you want cloud sync. Connect a
+            Solana wallet when you want to explore Premium.
+          </p>
+        </div>
+        <div class="plans reveal">
+          <article class="plan">
+            <span class="eyebrow">The everyday essentials</span>
+            <h3>A place to begin.</h3>
+            <p class="plan-price">Free<span>to start</span></p>
+            <ul>
+              <li>Session journal and calendar</li>
+              <li>Strain library and genetics explorer</li>
+              <li>Personal strain photos</li>
+              <li>3 strains on My Journey</li>
+              <li>3 AI strain lookups per day</li>
+            </ul>
+            <a class="text-link" href="#download"
+              >Start your journal <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="plan premium">
+            <span class="eyebrow">For a growing collection</span>
+            <h3>Room to branch out.</h3>
+            <p class="plan-price">Premium<span>paid in SOL</span></p>
+            <ul>
+              <li>Unlimited strains on My Journey</li>
+              <li>Strain Story analytics</li>
+              <li>Unlimited AI strain lookups</li>
+              <li>Monthly, yearly, or lifetime plans</li>
+              <li>7-day trial for eligible accounts</li>
+            </ul>
+            <p class="plan-note">See current pricing and trial eligibility in the app.</p>
+          </article>
+        </div>
+        <div class="privacy-strip reveal">
+          <span class="privacy-symbol" aria-hidden="true">⌘</span>
+          <div>
+            <h3>Your notes belong in your world.</h3>
+            <p>
+              Journal entries are stored locally, with optional account sync. Personal strain photos
+              stay on this device.
+            </p>
+          </div>
+          <a class="text-link" href="/privacy.html"
+            >Privacy policy <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section class="faq-section wrap reveal" aria-labelledby="faq-title">
+        <div>
+          <p class="eyebrow">Before your first leaf</p>
+          <h2 id="faq-title">A few<br /><span>field notes.</span></h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Where can I get Leafprint?<span aria-hidden="true">+</span></summary>
+            <p>
+              Find Leafprint in the Solana dApp Store on your Solana Mobile device. Use the store
+              button below, or open the dApp Store and search for “Leafprint.” This site showcases
+              the Android 1.1.0 build.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need a wallet to use it?<span aria-hidden="true">+</span></summary>
+            <p>
+              No wallet is needed to start your journal or explore the strain library. A compatible
+              Solana wallet is used for optional Premium purchases in SOL.
+            </p>
+          </details>
+          <details>
+            <summary>Can I keep a journal offline?<span aria-hidden="true">+</span></summary>
+            <p>
+              Your journal is stored locally, and you can work with strain information already on
+              your device. Account sync, AI lookups, and wallet services need a connection.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Are my journal entries on the blockchain?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No. Journal attestation is a planned feature and is not available in this release.
+              Using Leafprint’s journal does not publish your notes on Solana.
+            </p>
+          </details>
+          <details>
+            <summary>What’s new in 1.1.0?<span aria-hidden="true">+</span></summary>
+            <p>
+              A coordinated botanical identity, refreshed lineage and journey maps, a guided journal
+              with draft recovery, personal strain photos, and improvements to calendar navigation
+              and saving entries.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="download-section" id="download" aria-labelledby="download-title">
+        <div class="download-contours" aria-hidden="true"></div>
+        <div class="download-inner wrap reveal">
+          <img
+            class="download-mark"
+            src="/assets/leafprint-mark.webp"
+            width="900"
+            height="900"
+            alt=""
+            loading="lazy"
+          />
+          <p class="eyebrow">Your next page starts here</p>
+          <h2 id="download-title">A little more<br /><span>connected.</span></h2>
+          <p>Your experiences. Your discoveries. Your Leafprint.</p>
+          <a class="button store-button" href="solanadappstore://details?id=com.leafprint.app"
+            ><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 3h14l-4 4H2l4-4Zm-4 7h14l4 4H6l-4-4Zm4 7h14l-4 4H2l4-4Z" /></svg
+            ><span><small>Find Leafprint in the</small>Solana dApp Store</span
+            ><span aria-hidden="true">↗</span></a
+          >
+          <p class="store-help">
+            Open on your Solana Mobile device.<br />Or search <strong>Leafprint</strong> in the dApp
+            Store.
+          </p>
+          <span class="release-tag">Android · Version 1.1.0 · 21+</span>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top"
+          ><img src="/assets/leafprint-icon.webp" width="40" height="40" alt="" /><span
+            >Leafprint.</span
+          ></a
+        ><span
+          >A small world, made by
+          <a href="https://www.satzquatch.com/" target="_blank" rel="noopener noreferrer"
+            >Satzquatch <span aria-hidden="true">↗</span></a
+          ></span
+        >
+        <nav aria-label="Footer navigation">
+          <a href="/privacy.html">Privacy</a><a href="/tos.html">Terms</a
+          ><a href="mailto:support@leafprint.app">Support</a>
+        </nav>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Leafprint. All rights reserved. Must be 21+ in recreational states, 18+ with medical card.</p>
-        <div class="footer-legal">
-          <a href="/privacy">Privacy</a>
-          <a href="/tos">Terms</a>
-        </div>
+        <span>© 2026 Leafprint</span>
+        <p>For adults 21+. A personal journal and reference tool. Not medical advice.</p>
+        <a href="#top">Back to the roots ↑</a>
       </div>
-    </div>
-  </footer>
-
-  <!-- ─── Scripts ─── -->
-  <script>
-    // Scroll-aware nav
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    // Intersection Observer for fade-in
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          // Close mobile menu
-          document.querySelector('.nav-links').classList.remove('show');
-        }
-      });
-    });
-  </script>
-</body>
+    </footer>
+    <dialog class="gallery-dialog" aria-labelledby="gallery-caption">
+      <div class="gallery-toolbar">
+        <p id="gallery-caption">Inside Leafprint</p>
+        <button type="button" class="gallery-close" aria-label="Close screenshot viewer">
+          Close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="gallery-image-wrap">
+        <img
+          id="gallery-image"
+          src="/assets/journal.webp"
+          alt="Leafprint journal screenshot"
+          width="840"
+          height="1869"
+        />
+      </div>
+      <div class="gallery-controls">
+        <button type="button" class="gallery-prev" aria-label="Previous screenshot">
+          ← Previous</button
+        ><span id="gallery-count" aria-live="polite">1 / 5</span
+        ><button type="button" class="gallery-next" aria-label="Next screenshot">Next →</button>
+      </div>
+    </dialog>
+  </body>
 </html>

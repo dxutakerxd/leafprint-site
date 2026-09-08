@@ -1,0 +1,65 @@
+[
+  {
+    "source": "dapp_store_assets/logo-generated.png",
+    "output": "assets/leafprint-mark.webp",
+    "width": 900,
+    "height": 900,
+    "bytes": 229942
+  },
+  {
+    "source": "dapp_store_assets/logo-generated.png",
+    "output": "assets/leafprint-icon.webp",
+    "width": 96,
+    "height": 96,
+    "bytes": 7374
+  },
+  {
+    "source": "dapp_store_assets/banner-generated.png",
+    "output": "assets/leafprint-banner.webp",
+    "width": 1600,
+    "height": 800,
+    "bytes": 185250
+  },
+  {
+    "source": "dapp_store_assets/featured-generated.png",
+    "output": "assets/leafprint-featured.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 211182
+  },
+  {
+    "source": "dapp_store_assets/Screenshot_20260908-143019.png",
+    "output": "assets/discover.webp",
+    "width": 840,
+    "height": 1869,
+    "bytes": 89084
+  },
+  {
+    "source": "dapp_store_assets/Screenshot_20260908-143032.png",
+    "output": "assets/journey.webp",
+    "width": 840,
+    "height": 1869,
+    "bytes": 118806
+  },
+  {
+    "source": "dapp_store_assets/Screenshot_20260908-143054.png",
+    "output": "assets/journal.webp",
+    "width": 840,
+    "height": 1869,
+    "bytes": 69182
+  },
+  {
+    "source": "dapp_store_assets/Screenshot_20260908-143116.png",
+    "output": "assets/genetics.webp",
+    "width": 840,
+    "height": 1869,
+    "bytes": 72526
+  },
+  {
+    "source": "dapp_store_assets/Screenshot_20260908-143628.png",
+    "output": "assets/compose.webp",
+    "width": 840,
+    "height": 1869,
+    "bytes": 74164
+  }
+]
